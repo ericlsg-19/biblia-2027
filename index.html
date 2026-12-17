@@ -29,6 +29,9 @@ section{padding:40px 0}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .safe{font-size:14px;color:#b9bfd0;margin:12px 0 0}
 .vid{display:block;width:100%;max-width:300px;aspect-ratio:9/16;height:auto;margin:26px auto 0;border-radius:16px;background:#141b2e;object-fit:cover}
+.vwrap{position:relative;max-width:300px;margin:0 auto}
+.som{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;line-height:1;font-family:inherit;background:rgba(184,135,58,.95);color:#1f2a44;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.som.off{display:none}
 .pain{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
 .pain li{padding:12px 14px 12px 44px;background:var(--paper);border:1px solid var(--line);border-radius:12px;position:relative}
 .pain li::before{content:"";position:absolute;left:14px;top:17px;width:16px;height:16px;border:2.5px solid var(--gold);border-radius:4px}
@@ -72,7 +75,10 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
     <a class="btn buy" href="#">Quero acesso imediato</a>
     <p class="safe">Acesso na hora no seu e-mail · 7 dias de garantia</p>
     <p class="note">Falta colocar o link do checkout da Kiwify neste botão.</p>
-    <video class="vid" src="video-s.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo curto mostrando como o plano funciona"></video>
+    <div class="vwrap">
+      <video class="vid" id="vid" src="video-s.mp4?v=6" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo curto mostrando como o plano funciona"></video>
+      <button class="som" id="som" type="button">🔊 Toque para ouvir</button>
+    </div>
   </div>
 </header>
 
@@ -123,6 +129,10 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
 
 <script>
 {
+const vid=document.getElementById("vid"),som=document.getElementById("som");
+const ligar=()=>{vid.muted=false;vid.currentTime=0;vid.play();som.classList.add("off")};
+som.addEventListener("click",ligar);
+vid.addEventListener("click",()=>{if(vid.muted)ligar();else{vid.muted=true;som.classList.remove("off")}});
 const CHECKOUT = "https://pay.kiwify.com.br/OAFVTrY";
 const why = [
   ["1","Cada dia já está pronto","Você não precisa decidir o que ler. É só abrir no dia certo."],
