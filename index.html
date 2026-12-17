@@ -133,7 +133,12 @@ const vid=document.getElementById("vid"),som=document.getElementById("som");
 const ligar=()=>{vid.muted=false;vid.currentTime=0;vid.play();som.classList.add("off")};
 som.addEventListener("click",ligar);
 vid.addEventListener("click",()=>{if(vid.muted)ligar();else{vid.muted=true;som.classList.remove("off")}});
-const CHECKOUT = "https://pay.kiwify.com.br/OAFVTrY";
+const CHECKOUT = (() => {
+  // Passa o clique do anúncio (fbclid) e as UTMs para o checkout, para o pixel da Kiwify ligar a venda ao anúncio
+  const u = new URL("https://pay.kiwify.com.br/OAFVTrY"), q = new URLSearchParams(location.search);
+  for (const [k, v] of q) if (k === "fbclid" || k.startsWith("utm_") || k === "src" || k === "sck") u.searchParams.set(k, v);
+  return u.toString();
+})();
 const why = [
   ["1","Cada dia já está pronto","Você não precisa decidir o que ler. É só abrir no dia certo."],
   ["2","3 leituras curtas e variadas","Antigo Testamento, Salmos e Provérbios, e Novo Testamento. Você não trava num livro difícil."],
