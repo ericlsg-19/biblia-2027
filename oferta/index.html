@@ -77,6 +77,8 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
 .kw{margin:6px 0 0;text-align:center}
 #kiwify-upsell-cancel-trigger-gFEdIMI{margin-top:12px;font-size:14px;text-decoration:underline;cursor:pointer;color:rgba(255,255,255,.75)}
 .go{display:block;padding:16px;border-radius:12px;background:#B8893B;color:#1F2A44;font-weight:700;text-decoration:none;font-size:17px}
+.navy .kiwify-upsell-inline-label{color:rgba(255,255,255,.8)!important}
+.navy [id^="kiwify-upsell-cancel-trigger"]{color:rgba(255,255,255,.8)!important}
 .kw:empty::before{content:"[ Aqui entram os botões que a Kiwify gera. Cole o código do gerador de upsell neste lugar. ]";display:block;padding:16px;border:2px dashed var(--gold);border-radius:12px;color:var(--soft);font-size:14px}
 .pix{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
 .navy .pix{color:rgba(255,255,255,.72)}
@@ -136,5 +138,8 @@ body{padding-bottom:20px}
   </div>
 </section>
 
+<script>
+(function(){var t=0,iv=setInterval(function(){var el=document.querySelector('.kiwify-upsell-inline-select');if(el&&el.querySelector('option[value="1"]')){el.value="1";el.dispatchEvent(new Event("change",{bubbles:true}));clearInterval(iv);}if(++t>40)clearInterval(iv);},250);})();
+</script>
 </body>
 </html>
