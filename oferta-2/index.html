@@ -75,6 +75,8 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
 .shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .cap{font-size:14px;color:var(--soft);margin:8px 0 0;text-align:center}
 .kw{margin:6px 0 0;text-align:center}
+#kiwify-upsell-cancel-trigger-2YOvlCL{margin-top:12px;font-size:14px;text-decoration:underline;cursor:pointer;color:rgba(255,255,255,.75)}
+.go{display:block;padding:16px;border-radius:12px;background:#B8893B;color:#1F2A44;font-weight:700;text-decoration:none;font-size:17px}
 .kw:empty::before{content:"[ Aqui entram os botões que a Kiwify gera. Cole o código do gerador de upsell neste lugar. ]";display:block;padding:16px;border:2px dashed var(--gold);border-radius:12px;color:var(--soft);font-size:14px}
 .pix{font-size:13px;color:var(--soft);text-align:center;margin:12px 0 0}
 .navy .pix{color:rgba(255,255,255,.72)}
@@ -94,8 +96,12 @@ body{padding-bottom:20px}
       <div><span class="tag">Última oferta</span><h3 style="color:#fff">Guia do Novo Testamento</h3><p>Uma página para cada um dos 27 livros, com a linha do tempo do Novo Testamento.</p></div>
     </div>
     <div class="price"><b>R$ 17</b> pagamento único</div>
-    <!-- KIWIFY: cole aqui o código HTML do gerador de upsell (Guia do Novo Testamento, R$ 17). Pode colar em mais de um lugar. -->
-    <div class="kw"></div>
+    <div class="kw" id="comprar">
+        <div id="kiwify-upsell-2YOvlCL" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#B8893B;--kiwify-upsell-accept-color:#1F2A44">
+          <button id="kiwify-upsell-trigger-2YOvlCL">Sim, quero o Guia do Novo Testamento</button>
+          <div id="kiwify-upsell-cancel-trigger-2YOvlCL">Não, obrigado. Quero só o meu plano.</div>
+        </div><script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
+    </div>
     <p class="pix">No cartão, com 1 clique. No Pix, aparece um novo QR Code.</p>
   </div>
 </header>
