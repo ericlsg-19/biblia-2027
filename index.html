@@ -65,6 +65,17 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
 .note.on{display:block}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
+<!-- Meta Pixel: Biblia 2027 -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1679572176993417');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1679572176993417&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -166,6 +177,19 @@ const watch = [document.querySelector(".hero .btn"), document.querySelector(".na
 const vis = new Set();
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); bar.classList.toggle("on", vis.size === 0); }) : null;
 if (io) watch.forEach(el => io.observe(el)); else bar.classList.add("on");
+
+// Pixel: quem chega no "O que você recebe", quem vê o preço, quem toca em comprar, quem liga o som
+const fire = (ev, extra) => { if (window.fbq) fbq('trackCustom', ev, extra || {}); };
+const seen = new Set();
+if ("IntersectionObserver" in window) {
+  const io2 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); fire(e.target.dataset.ev); if (e.target.dataset.ev === "ViuPreco" && window.fbq) fbq('track','ViewContent',{content_name:'Plano Bíblia 2027'}); } }, {threshold:.5});
+  document.getElementById("recebe").dataset.ev = "ViuOQueRecebe";
+  const oferta = document.querySelector(".stack"); oferta.id = "oferta"; oferta.dataset.ev = "ViuPreco";
+  [document.getElementById("recebe"), oferta].forEach(el => io2.observe(el));
+}
+document.querySelectorAll(".buy").forEach((a, i) => a.addEventListener("click", () => fire("CliqueComprar", {botao: a.closest(".bar") ? "barra" : "oferta"})));
+document.querySelector('.hero .btn').addEventListener("click", () => fire("CliqueTopo"));
+som.addEventListener("click", () => fire("LigouSom"), {once:true});
 for (const a of document.querySelectorAll(".buy")) {
   if (CHECKOUT) a.href = CHECKOUT;
   else a.addEventListener("click", e => { e.preventDefault(); note.classList.add("on"); note.scrollIntoView({block:"center"}); });
