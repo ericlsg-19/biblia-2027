@@ -59,6 +59,7 @@ section{padding:46px 0}
 .why p{color:var(--soft)}
 
 .ver{background:var(--rose)}
+.abre{padding:8px 0 46px}
 .vwrap{position:relative;max-width:292px;margin:0 auto;border-radius:30px;overflow:hidden;border:8px solid #fff;box-shadow:0 16px 36px rgba(110,60,30,.2)}
 .vid{width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;background:#fff}
 .play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 0 40px;color:#fff;font:800 16px/1.2 Montserrat,sans-serif}
@@ -132,6 +133,16 @@ fbq('track','PageView');
     <p class="verse">“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.”<span>Salmos 119:105</span></p>
   </div>
 </header>
+
+<section class="abre">
+  <div class="w">
+    <h2>Jesus quer falar com você</h2>
+    <div class="vwrap">
+      <video class="vid" src="video-familia.mp4?v=1" poster="img/poster-familia.jpg" playsinline preload="none" aria-label="Vídeo curto: Jesus com duas crianças, lendo a Bíblia"></video>
+      <button class="play" type="button"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 3.500v17a1 1 0 0 0 1.500.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 5 3.500z"/></svg></i><b>Assistir com som (27 s)</b></button>
+    </div>
+  </div>
+</section>
 
 <section class="dor">
   <div class="w">
@@ -223,9 +234,13 @@ fbq('track','PageView');
 <script>
 {
 const $ = id => document.getElementById(id);
-const vid = $("vid"), som = $("som");
-som.addEventListener("click", () => { vid.controls = true; vid.muted = false; vid.play(); som.classList.add("off"); });
-vid.addEventListener("ended", () => { vid.controls = false; vid.load(); som.classList.remove("off"); });
+// Vídeos: tocam só no clique, com som, e um pausa o outro
+const sons = [...document.querySelectorAll(".vwrap")].map(w => ({vid: w.querySelector("video"), som: w.querySelector(".play")}));
+for (const {vid, som} of sons) {
+  som.addEventListener("click", () => { vid.controls = true; vid.muted = false; vid.play(); som.classList.add("off"); });
+  vid.addEventListener("play", () => { for (const o of sons) if (o.vid !== vid) o.vid.pause(); });
+  vid.addEventListener("ended", () => { vid.controls = false; vid.load(); som.classList.remove("off"); });
+}
 
 // O link do checkout já está no HTML; aqui só entram o fbclid e as UTMs do anúncio, para o pixel da Kiwify ligar a venda ao anúncio
 const u = new URL("https://pay.kiwify.com.br/OAFVTrY");
@@ -253,7 +268,7 @@ if ("IntersectionObserver" in window) {
 }
 document.querySelectorAll(".buy").forEach(a => a.addEventListener("click", () => fire("CliqueComprar", {botao: a.closest(".bar") ? "barra" : "oferta"})));
 $("topo").addEventListener("click", () => fire("CliqueTopo"));
-som.addEventListener("click", () => fire("LigouSom"), {once:true});
+for (const {vid, som} of sons) som.addEventListener("click", () => fire("LigouSom", {video: vid.id === "vid" ? "plano" : "familia"}), {once:true});
 }
 </script>
 </body>
