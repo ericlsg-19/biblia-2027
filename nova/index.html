@@ -25,7 +25,7 @@ img,video{display:block}
 .w{max-width:600px;margin:0 auto;padding:0 20px}
 section{padding:46px 0}
 .pill{display:inline-block;padding:7px 18px;border:2px solid var(--line);border-radius:999px;background:var(--yellow);color:var(--navy);font:800 15px/1.2 Montserrat,sans-serif}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:10px 22px;border-radius:999px;background:var(--navy);color:#fff;font:800 18px/1.2 Montserrat,sans-serif;text-align:center;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(6,24,74,.24);transition:transform .15s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:10px 14px;border-radius:999px;background:var(--navy);color:#fff;font:800 clamp(15px,4.3vw,18px)/1.2 Montserrat,sans-serif;text-align:center;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(6,24,74,.24);transition:transform .15s}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .btn svg{flex:none;width:20px;height:20px}
@@ -33,7 +33,7 @@ section{padding:46px 0}
 
 .hero{position:relative;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 0 34px}
 .hero h1{margin:14px 0 10px}
-.sub{font-size:18px;color:var(--soft);max-width:30em;margin:0 auto}
+.sub{text-wrap:balance;font-size:18px;color:var(--soft);max-width:30em;margin:0 auto}
 .cena{width:100%;max-width:760px;margin:2px auto 0;height:auto;aspect-ratio:941/702}
 .hero .w.cta{margin-top:18px}
 .verse{margin:26px auto 0;max-width:26em;font-size:17px;color:var(--navy);font-weight:700}
@@ -45,7 +45,7 @@ section{padding:46px 0}
 .pain{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .pain li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px 16px}
 .pain svg{width:58px;height:58px}
-.lead{margin-top:22px;font-size:18.5px;font-weight:700;text-align:center;color:var(--navy)}
+.lead{text-wrap:balance;margin-top:22px;font-size:18.5px;font-weight:700;text-align:center;color:var(--navy)}
 .lead b{font-weight:800;color:var(--gold)}
 
 .why{display:grid;gap:26px}
@@ -60,8 +60,9 @@ section{padding:46px 0}
 .ver{background:var(--rose)}
 .vwrap{position:relative;max-width:292px;margin:0 auto;border-radius:30px;overflow:hidden;border:8px solid #fff;box-shadow:0 16px 36px rgba(110,60,30,.2)}
 .vid{width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;background:#fff}
-.play{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(6,24,74,.42));cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:0 0 24px;color:#fff;font:800 16px/1.2 Montserrat,sans-serif}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 0 40px;color:#fff;font:800 16px/1.2 Montserrat,sans-serif}
 .play i{width:74px;height:74px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.play b{background:var(--navy);padding:9px 16px;border-radius:999px;font-weight:800;font-size:15px}
 .play svg{width:30px;height:30px;margin-left:5px}
 .play.off{display:none}
 
@@ -72,7 +73,7 @@ section{padding:46px 0}
 .tag{display:inline-block;background:var(--yellow);color:var(--navy);font:800 12.5px/1 Montserrat,sans-serif;padding:6px 11px;border-radius:999px;margin-bottom:8px}
 
 .oferta{background:var(--yellow);position:relative;overflow:hidden}
-.oferta .sol{position:absolute;left:50%;top:-40px;width:900px;height:900px;transform:translateX(-50%);color:#ffe48a}
+.oferta .sol{position:absolute;left:50%;top:50%;width:1800px;height:1800px;margin-top:-900px;overflow:visible;transform:translateX(-50%);color:#ffe48a}
 .oferta .w{position:relative}
 .stack{background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(120,80,0,.16);margin-bottom:20px}
 .stack .livros{width:86%;max-width:390px;height:auto;margin:26px auto 14px;filter:drop-shadow(0 12px 14px rgba(60,40,10,.24))}
@@ -81,7 +82,7 @@ section{padding:46px 0}
 .stack li svg{width:26px;height:26px}
 .faixa{background:var(--red);color:#fff;text-align:center;padding:15px 14px 17px;font-family:Montserrat,sans-serif}
 .faixa span{display:block;font-weight:800;font-size:17px}
-.faixa b{display:block;font-weight:900;font-size:clamp(28px,8.4vw,40px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.faixa b{display:block;font-weight:900;font-size:clamp(22px,7.2vw,40px);line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
 .fino{text-align:center;padding:13px 14px 16px;font-size:14.5px;font-weight:700;color:var(--soft)}
 .oferta .safe{color:#6a4a00}
 
@@ -166,7 +167,7 @@ fbq('track','PageView');
     <h2>Veja o plano por dentro</h2>
     <div class="vwrap">
       <video class="vid" id="vid" src="../video-s.mp4?v=8" poster="poster-plano.jpg" playsinline preload="none" aria-label="Vídeo curto mostrando como o plano funciona"></video>
-      <button class="play" id="som" type="button"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 3.500v17a1 1 0 0 0 1.500.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 5 3.500z"/></svg></i>Assistir com som (22 s)</button>
+      <button class="play" id="som" type="button"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 3.500v17a1 1 0 0 0 1.500.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 5 3.500z"/></svg></i><b>Assistir com som (22 s)</b></button>
     </div>
   </div>
 </section>
