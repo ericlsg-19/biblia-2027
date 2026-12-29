@@ -65,8 +65,6 @@ details p{padding:0 16px 15px;margin:0;color:var(--soft)}
 .verse{font:italic 17px/1.5 "Playfair Display",Georgia,serif;color:#e9dcc2;margin:0 0 22px}
 .verse span{display:block;font:600 13px Lato,sans-serif;font-style:normal;color:#b9bfd0;margin-top:4px;letter-spacing:.04em}
 .lead{font-size:18px;margin:0 0 28px;padding:16px 18px;border-left:4px solid var(--gold);background:var(--paper);border-radius:0 12px 12px 0}
-.note{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff3d6;color:#5a4214;font-size:14px}
-.note.on{display:block}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 <!-- Meta Pixel: Biblia 2027 -->
@@ -126,9 +124,8 @@ fbq('track','PageView');
       <ul id="stack"></ul>
       <div class="total"><span>Você paga uma vez</span><b>R$ 19,90</b></div>
     </div>
-    <a class="btn buy" href="#">Quero começar em 1º de janeiro</a>
+    <a class="btn buy" href="https://pay.kiwify.com.br/OAFVTrY">Quero começar em 1º de janeiro</a>
     <p class="safe">Pagamento seguro pela Kiwify</p>
-    <p class="note">Falta colocar o link do checkout da Kiwify neste botão.</p>
   </div>
 </section>
 
@@ -143,7 +140,7 @@ fbq('track','PageView');
   </div>
 </section>
 
-<div class="bar" id="bar"><span>1º de janeiro</span><a class="btn buy" href="#">Quero começar</a></div>
+<div class="bar" id="bar"><span>1º de janeiro</span><a class="btn buy" href="https://pay.kiwify.com.br/OAFVTrY">Quero começar</a></div>
 
 <script>
 {
@@ -179,7 +176,7 @@ document.getElementById("why").innerHTML = why.map(w=>`<div><i>${w[0]}</i><span>
 document.getElementById("items").innerHTML = items.map(x=>`<div class="item"><img src="${x[0]}" alt="Capa: ${esc(x[2])}" width="414" height="585" loading="lazy"><div><span class="tag">${x[1]}</span><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p></div></div>`).join("");
 document.getElementById("stack").innerHTML = stack.map(s=>`<li><span>${esc(s)}</span><span>incluso</span></li>`).join("");
 document.getElementById("faq").innerHTML = faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
-const bar = document.getElementById("bar"), note = document.querySelector(".note");
+const bar = document.getElementById("bar");
 const watch = [document.querySelector(".hero .btn"), document.querySelector(".navy:not(.hero) .btn")];
 const vis = new Set();
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); bar.classList.toggle("on", vis.size === 0); }) : null;
@@ -201,10 +198,8 @@ if ("IntersectionObserver" in window) {
 document.querySelectorAll(".buy").forEach((a, i) => a.addEventListener("click", () => fire("CliqueComprar", {botao: a.closest(".bar") ? "barra" : "oferta"})));
 document.querySelector('.hero .btn').addEventListener("click", () => fire("CliqueTopo"));
 som.addEventListener("click", () => fire("LigouSom"), {once:true});
-for (const a of document.querySelectorAll(".buy")) {
-  if (CHECKOUT) a.href = CHECKOUT;
-  else a.addEventListener("click", e => { e.preventDefault(); note.classList.add("on"); note.scrollIntoView({block:"center"}); });
-}
+// O link do checkout já está no HTML; aqui só entram o fbclid e as UTMs do anúncio
+for (const a of document.querySelectorAll(".buy")) a.href = CHECKOUT;
 }
 </script>
 </body>
