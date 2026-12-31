@@ -43,6 +43,8 @@ section{padding:46px 0}
 @media(min-width:760px){.cena{border-radius:0 0 32px 32px}}
 
 .dor{background:var(--sky);border-radius:36px 36px 0 0}
+.oferta{padding-bottom:82px}
+.oferta+.dor{margin-top:-36px;position:relative}
 .pain{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .pain li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px 16px}
 .pain svg{width:58px;height:58px}
@@ -148,6 +150,38 @@ fbq('track','PageView');
   </div>
 </section>
 
+<section id="recebe">
+  <div class="w">
+    <h2>O que você recebe</h2>
+    <div class="items">
+      <div class="item"><img src="img/livro-plano.webp" loading="lazy" alt=""><div><span class="tag">Principal</span><h3>Plano Bíblia em 1 Ano 2027</h3><p>PDF de 17 páginas para imprimir: 365 dias com data, checklist, versículo do mês e os 66 livros.</p></div></div>
+      <div class="item"><img src="img/livro-palavra.webp" loading="lazy" alt=""><div><span class="tag">Bônus 1</span><h3>Palavra do Dia 2027</h3><p>Em PDF: um versículo para cada dia do ano, com uma explicação simples.</p></div></div>
+      <div class="item"><img src="img/livro-curio.webp" loading="lazy" alt=""><div><span class="tag">Bônus 2</span><h3>40 Curiosidades da Bíblia</h3><p>Em PDF: fatos surpreendentes, cada um com a referência para conferir.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta">
+  <svg class="sol" viewBox="0 0 900 900" fill="currentColor" aria-hidden="true"><path d="M450 450L1090 450L1074 594z"/><path d="M450 450L1004 770L918 886z"/><path d="M450 450L770 1004L637 1062z"/><path d="M450 450L450 1090L306 1074z"/><path d="M450 450L130 1004L14 918z"/><path d="M450 450L-104 770L-162 637z"/><path d="M450 450L-190 450L-174 306z"/><path d="M450 450L-104 130L-18 14z"/><path d="M450 450L130 -104L263 -162z"/><path d="M450 450L450 -190L594 -174z"/><path d="M450 450L770 -104L886 -18z"/><path d="M450 450L1004 130L1062 263z"/></svg>
+  <div class="w">
+    <h2>Comece 2027 com a Palavra</h2>
+    <div class="stack" id="oferta">
+      <img class="livros" src="img/livros.webp" loading="lazy" alt="Os três livros do plano lado a lado">
+      <ul>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plano Bíblia em 1 Ano 2027</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: Palavra do Dia 2027</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: 40 Curiosidades da Bíblia</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso na hora, para sempre</span></li>
+      </ul>
+      <div class="faixa"><span>Plano de 365 dias + 2 bônus</span><b>por apenas R$ 19,90</b></div>
+      <p class="fino">Pagamento único · PDF para imprimir · Garantia de 7 dias</p>
+    </div>
+    <div class="pix"><i aria-hidden="true">Pix</i><div><b>Pague com Pix</b><span>Na próxima tela, toque em Pix. Também aceita cartão e boleto.</span></div></div>
+    <a class="btn buy" id="comprar" href="https://pay.kiwify.com.br/OAFVTrY"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span></a>
+    <p class="safe">Pagamento seguro pela Kiwify</p>
+  </div>
+</section>
+
 <section class="dor">
   <div class="w">
     <h2>Você já tentou e parou?</h2>
@@ -185,38 +219,6 @@ fbq('track','PageView');
       <video class="vid" id="vid" src="video-s.mp4?v=9" poster="img/poster-plano.jpg" playsinline preload="none" aria-label="Vídeo curto mostrando como o plano funciona"></video>
       <button class="play" id="som" type="button"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 3.500v17a1 1 0 0 0 1.500.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 5 3.500z"/></svg></i><b>Assistir com som (22 s)</b></button>
     </div>
-  </div>
-</section>
-
-<section id="recebe">
-  <div class="w">
-    <h2>O que você recebe</h2>
-    <div class="items">
-      <div class="item"><img src="img/livro-plano.webp" loading="lazy" alt=""><div><span class="tag">Principal</span><h3>Plano Bíblia em 1 Ano 2027</h3><p>PDF de 17 páginas para imprimir: 365 dias com data, checklist, versículo do mês e os 66 livros.</p></div></div>
-      <div class="item"><img src="img/livro-palavra.webp" loading="lazy" alt=""><div><span class="tag">Bônus 1</span><h3>Palavra do Dia 2027</h3><p>Em PDF: um versículo para cada dia do ano, com uma explicação simples.</p></div></div>
-      <div class="item"><img src="img/livro-curio.webp" loading="lazy" alt=""><div><span class="tag">Bônus 2</span><h3>40 Curiosidades da Bíblia</h3><p>Em PDF: fatos surpreendentes, cada um com a referência para conferir.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="oferta">
-  <svg class="sol" viewBox="0 0 900 900" fill="currentColor" aria-hidden="true"><path d="M450 450L1090 450L1074 594z"/><path d="M450 450L1004 770L918 886z"/><path d="M450 450L770 1004L637 1062z"/><path d="M450 450L450 1090L306 1074z"/><path d="M450 450L130 1004L14 918z"/><path d="M450 450L-104 770L-162 637z"/><path d="M450 450L-190 450L-174 306z"/><path d="M450 450L-104 130L-18 14z"/><path d="M450 450L130 -104L263 -162z"/><path d="M450 450L450 -190L594 -174z"/><path d="M450 450L770 -104L886 -18z"/><path d="M450 450L1004 130L1062 263z"/></svg>
-  <div class="w">
-    <h2>Comece 2027 com a Palavra</h2>
-    <div class="stack" id="oferta">
-      <img class="livros" src="img/livros.webp" loading="lazy" alt="Os três livros do plano lado a lado">
-      <ul>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plano Bíblia em 1 Ano 2027</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: Palavra do Dia 2027</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: 40 Curiosidades da Bíblia</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso na hora, para sempre</span></li>
-      </ul>
-      <div class="faixa"><span>Plano de 365 dias + 2 bônus</span><b>por apenas R$ 19,90</b></div>
-      <p class="fino">Pagamento único · PDF para imprimir · Garantia de 7 dias</p>
-    </div>
-    <div class="pix"><i aria-hidden="true">Pix</i><div><b>Pague com Pix</b><span>Na próxima tela, toque em Pix. Também aceita cartão e boleto.</span></div></div>
-    <a class="btn buy" id="comprar" href="https://pay.kiwify.com.br/OAFVTrY"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span></a>
-    <p class="safe">Pagamento seguro pela Kiwify</p>
   </div>
 </section>
 
