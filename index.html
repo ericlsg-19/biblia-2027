@@ -74,6 +74,11 @@ section{padding:46px 0}
 .item{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:center}
 .item img{width:118px;height:auto;filter:drop-shadow(0 10px 12px rgba(60,40,10,.26))}
 .item p{color:var(--soft)}
+.item.so{display:block}
+.folha{margin:-14px -12px 4px;background:#fbf6ec;border-radius:20px;overflow:hidden;border:2px solid #eadfc6;box-shadow:0 12px 28px rgba(90,60,10,.15)}
+.folha img{width:100%;height:auto}
+.folha figcaption{background:#fff;padding:15px 18px 17px;color:var(--soft)}
+.folha figcaption b{display:block;color:var(--navy);font:800 18px/1.25 Montserrat,sans-serif;margin-bottom:4px}
 .tag{display:inline-block;background:var(--yellow);color:var(--navy);font:800 12.5px/1 Montserrat,sans-serif;padding:6px 11px;border-radius:999px;margin-bottom:8px}
 
 .oferta{background:var(--yellow);position:relative;overflow:hidden}
@@ -106,6 +111,7 @@ details[open] summary::after{content:"–"}
 details p{padding:0 18px 17px;color:var(--soft)}
 footer{text-align:center;padding:4px 20px 30px;color:var(--soft);font-size:15px;font-weight:700}
 
+.stack{scroll-margin-top:16px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;box-shadow:0 -6px 22px rgba(6,24,74,.13);border-radius:22px 22px 0 0;padding:11px 16px calc(11px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center;transform:translateY(115%);transition:transform .25s}
 .bar.on{transform:none}
 .bar span{flex:none;color:var(--navy);font:800 15px/1.2 Montserrat,sans-serif}
@@ -130,7 +136,7 @@ fbq('track','PageView');
   <div class="w">
     <p class="pill">Para ler sozinho ou em família</p>
     <h1>Em 2027, deixe Deus <em>falar com você todos os dias</em></h1>
-    <p class="sub">Leia a Bíblia inteira, de Gênesis a Apocalipse, com 15 minutos por dia.</p>
+    <p class="sub">Um plano para imprimir e marcar: a Bíblia inteira, de Gênesis a Apocalipse, em 15 minutos por dia.</p>
   </div>
   <img class="cena" src="img/familia.jpg" width="1200" height="895" fetchpriority="high" alt="Desenho de Jesus lendo a Bíblia com um pai, uma mãe e duas crianças. Na frente, os três livros: Bíblia em 1 Ano 2027, Palavra do Dia 2027 e 40 Curiosidades da Bíblia.">
   <div class="w cta">
@@ -154,8 +160,10 @@ fbq('track','PageView');
   <div class="w">
     <h2>O que você recebe</h2>
     <div class="items">
-      <div class="item"><img src="img/livro-plano.webp" loading="lazy" alt=""><div><span class="tag">Principal</span><h3>Plano Bíblia em 1 Ano 2027</h3><p>PDF de 17 páginas para imprimir: 365 dias com data, checklist, versículo do mês e os 66 livros.</p></div></div>
-      <div class="item"><img src="img/livro-palavra.webp" loading="lazy" alt=""><div><span class="tag">Bônus 1</span><h3>Palavra do Dia 2027</h3><p>Em PDF: um versículo para cada dia do ano, com uma explicação simples.</p></div></div>
+      <div class="item so"><div><span class="tag">Principal</span><h3>Plano Bíblia em 1 Ano 2027</h3><p>PDF de 17 páginas para imprimir: 365 dias com data, checklist, versículo do mês e os 66 livros.</p></div></div>
+      <figure class="folha"><img src="img/folha-janeiro.webp" width="1080" height="963" loading="lazy" alt="Folha de janeiro do plano, dias 1 a 7, com um quadradinho para cada leitura. Dia 1: Gênesis 1 e 2, Salmos 1 e Mateus 1."><figcaption><b>Sua primeira leitura de 2027 já está pronta.</b> Gênesis 1 e 2, Salmo 1 e Mateus 1. Leia, marque o quadradinho e volte amanhã.</figcaption></figure>
+      <div class="item so"><div><span class="tag">Bônus 1</span><h3>Palavra do Dia 2027</h3><p>Um versículo para cada dia do ano, com uma explicação simples. São 87 páginas de presente para você.</p></div></div>
+      <figure class="folha"><img src="img/folha-palavra.webp" width="1080" height="930" loading="lazy" alt="Palavra do Dia de 1º de janeiro: Lamentações 3:22 e 23, com a explicação logo abaixo."></figure>
       <div class="item"><img src="img/livro-curio.webp" loading="lazy" alt=""><div><span class="tag">Bônus 2</span><h3>40 Curiosidades da Bíblia</h3><p>Em PDF: fatos surpreendentes, cada um com a referência para conferir.</p></div></div>
     </div>
   </div>
@@ -229,6 +237,8 @@ fbq('track','PageView');
       <div><h3>Risco zero</h3><p>Se não gostar, você pede o reembolso em até 7 dias pela própria Kiwify, sem burocracia.</p></div>
     </div>
     <h2>Perguntas rápidas</h2>
+    <details><summary>Já existem planos grátis. Por que este?</summary><p>Existem, e são bons para quem já tem o hábito. Este é para quem começou e parou. Cada dia traz três leituras curtas: quando chega Levítico, em fevereiro, o mesmo dia tem um Salmo e um trecho de Marcos. E você recebe um versículo explicado para cada dia do ano. São R$ 19,90 uma vez só, menos de 6 centavos por dia.</p></details>
+    <details><summary>É um livro físico?</summary><p>Não. São PDFs que chegam no seu e-mail logo após o pagamento. Você imprime em casa ou na gráfica, ou usa no celular.</p></details>
     <details><summary>Como recebo?</summary><p>Logo após o pagamento, o acesso chega no seu e-mail. Você baixa os PDFs no celular ou no computador.</p></details>
     <details><summary>Serve para a minha Bíblia?</summary><p>Sim. O plano indica livro e capítulo, que são os mesmos em todas as traduções em português.</p></details>
     <details><summary>E se eu atrasar ou começar depois de janeiro?</summary><p>Sem problema. Retome de onde parou ou junte dois dias no fim de semana.</p></details>
@@ -236,7 +246,7 @@ fbq('track','PageView');
   </div>
 </section>
 
-<div class="bar" id="bar"><span data-depois="Plano 2027">1º de janeiro</span><a class="btn buy" href="https://pay.kiwify.com.br/OAFVTrY">Quero começar</a></div>
+<div class="bar" id="bar"><span id="barTxt">Plano 2027</span><a class="btn" id="barBtn" href="#oferta">Ver o plano</a></div>
 
 <script>
 {
@@ -261,6 +271,15 @@ if ("IntersectionObserver" in window) {
   [$("topo"), $("comprar")].forEach(el => io.observe(el));
 } else bar.classList.add("on");
 
+// Botão da barra: leva à oferta até a faixa do preço aparecer na tela; depois disso mostra o preço e abre o checkout
+let viuPreco = false;
+const barBtn = $("barBtn");
+const mostraPreco = () => { viuPreco = true; $("barTxt").textContent = "R$ 19,90"; barBtn.textContent = "Quero começar"; barBtn.href = u.toString(); };
+if ("IntersectionObserver" in window) {
+  const io3 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io3.disconnect(); mostraPreco(); } }, {threshold:.8, rootMargin:"0px 0px -80px 0px"});
+  io3.observe(document.querySelector(".faixa"));
+}
+
 // Contagem real até 1º de janeiro de 2027 (horário de Brasília). Depois dessa data os textos trocam sozinhos.
 const d = Math.ceil((Date.UTC(2027,0,1,3) - Date.now()) / 864e5);
 if (d > 0) $("falta").textContent = (d === 1 ? "Falta 1 dia" : "Faltam " + d + " dias") + " para começar · 7 dias de garantia";
@@ -269,11 +288,16 @@ else document.querySelectorAll("[data-depois]").forEach(el => { el.textContent =
 // Pixel: quem chega no "O que você recebe", quem vê o preço, quem toca em comprar, quem liga o som
 const fire = (ev, extra) => { if (window.fbq) fbq('trackCustom', ev, extra || {}); };
 if ("IntersectionObserver" in window) {
-  const seen = new Set(), evs = {recebe: "ViuOQueRecebe", oferta: "ViuPreco"};
+  const seen = new Set(), evs = {oferta: "ViuPreco"};
   const io2 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); fire(evs[e.target.id]); if (e.target.id === "oferta" && window.fbq) fbq('track','ViewContent',{content_name:'Plano Bíblia 2027'}); } }, {threshold:.5});
-  io2.observe($("recebe")); io2.observe($("oferta"));
+  io2.observe($("oferta"));
+  // O bloco "O que você recebe" ficou mais alto que a tela: conta quando 350 px dele já apareceram (mesmo ponto de antes)
+  const io4 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io4.disconnect(); fire("ViuOQueRecebe"); } }, {rootMargin:"0px 0px -350px 0px"});
+  io4.observe($("recebe"));
 }
-document.querySelectorAll(".buy").forEach(a => a.addEventListener("click", () => fire("CliqueComprar", {botao: a.closest(".bar") ? "barra" : "oferta"})));
+document.querySelectorAll(".buy").forEach(a => a.addEventListener("click", () => fire("CliqueComprar", {botao: "oferta"})));
+// Na barra: "CliqueVerPlano" quando só desce até a oferta, "CliqueComprar" com botao "barra" quando abre o checkout
+barBtn.addEventListener("click", () => { if (viuPreco) fire("CliqueComprar", {botao: "barra"}); else { fire("CliqueVerPlano", {botao: "barra-oferta"}); if (!("IntersectionObserver" in window)) setTimeout(mostraPreco, 0); } });
 $("topo").addEventListener("click", () => fire("CliqueTopo"));
 for (const {vid, som} of sons) som.addEventListener("click", () => fire("LigouSom", {video: vid.id === "vid" ? "plano" : "familia"}), {once:true});
 }
