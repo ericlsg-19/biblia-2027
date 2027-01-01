@@ -15,7 +15,7 @@
 :root{color-scheme:light only;--bg:#fffdf7;--navy:#06184a;--gold:#8a5a00;--sun:#f6b52e;--line:#e2a72f;--yellow:#fff0b8;--sky:#dcf0fb;--rose:#fde3d8;--leaf:#6f9a3b;--red:#c80012;--ink:#0c1c48;--soft:#4b5570}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.12;margin:0;color:var(--navy);text-wrap:balance}
 h1{font-weight:900;font-size:clamp(31px,8.9vw,50px);letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--gold);display:block}
@@ -43,8 +43,6 @@ section{padding:46px 0}
 @media(min-width:760px){.cena{border-radius:0 0 32px 32px}}
 
 .dor{background:var(--sky);border-radius:36px 36px 0 0}
-.oferta{padding-bottom:82px}
-.oferta+.dor{margin-top:-36px;position:relative}
 .pain{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .pain li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px 16px}
 .pain svg{width:58px;height:58px}
@@ -61,7 +59,7 @@ section{padding:46px 0}
 .why p{color:var(--soft)}
 
 .ver{background:var(--rose)}
-.abre{padding:8px 0 46px}
+.abre{padding:46px 0 46px}
 .vwrap{position:relative;max-width:292px;margin:0 auto;border-radius:30px;overflow:hidden;border:8px solid #fff;box-shadow:0 16px 36px rgba(110,60,30,.2)}
 .vid{width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;background:#fff}
 .play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 0 40px;color:#fff;font:800 16px/1.2 Montserrat,sans-serif}
@@ -107,6 +105,12 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font:800 18px/1 Montserrat,sans-serif}
 details[open] summary::after{content:"–"}
 details p{padding:0 18px 17px;color:var(--soft)}
+.fim{background:var(--yellow);border-radius:36px 36px 0 0;text-align:center;padding:44px 0 calc(64px + env(safe-area-inset-bottom))}
+.fim img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:6px solid #fff;margin:0 auto 16px}
+.fim h2{margin-bottom:12px}
+.fim p{text-wrap:balance}
+.fim .btn{margin-top:22px}
+.fim .safe{color:#6a4a00}
 footer{text-align:center;padding:4px 20px 30px;color:var(--soft);font-size:15px;font-weight:700}
 
 .stack{scroll-margin-top:16px}
@@ -138,11 +142,32 @@ fbq('track','PageView');
   </div>
   <img class="cena" src="img/familia.jpg" width="1200" height="895" fetchpriority="high" alt="Desenho de Jesus lendo a Bíblia com um pai, uma mãe e duas crianças. Na frente, os três livros: Bíblia em 1 Ano 2027, Palavra do Dia 2027 e 40 Curiosidades da Bíblia.">
   <div class="w cta">
-    <a class="btn" id="topo" href="#recebe"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
+    <a class="btn" id="topo" href="#oferta"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
     <p class="safe" id="falta">Acesso na hora no seu e-mail · 7 dias de garantia</p>
     <p class="verse">“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.”<span>Salmos 119:105</span></p>
   </div>
 </header>
+
+<section class="oferta">
+  <svg class="sol" viewBox="0 0 900 900" fill="currentColor" aria-hidden="true"><path d="M450 450L1090 450L1074 594z"/><path d="M450 450L1004 770L918 886z"/><path d="M450 450L770 1004L637 1062z"/><path d="M450 450L450 1090L306 1074z"/><path d="M450 450L130 1004L14 918z"/><path d="M450 450L-104 770L-162 637z"/><path d="M450 450L-190 450L-174 306z"/><path d="M450 450L-104 130L-18 14z"/><path d="M450 450L130 -104L263 -162z"/><path d="M450 450L450 -190L594 -174z"/><path d="M450 450L770 -104L886 -18z"/><path d="M450 450L1004 130L1062 263z"/></svg>
+  <div class="w">
+    <h2>Comece 2027 com a Palavra</h2>
+    <div class="stack" id="oferta">
+      <img class="livros" src="img/livros.webp" loading="lazy" alt="Os três livros do plano lado a lado">
+      <ul>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plano Bíblia em 1 Ano 2027</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: Palavra do Dia 2027</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: 40 Curiosidades da Bíblia</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso na hora, para sempre</span></li>
+      </ul>
+      <div class="faixa"><span>Plano de 365 dias + 2 bônus</span><b>por apenas R$ 19,90</b></div>
+      <p class="fino">Pagamento único · PDF para imprimir · Garantia de 7 dias</p>
+    </div>
+    <div class="pix"><i aria-hidden="true">Pix</i><div><b>Pague com Pix</b><span>Na próxima tela, toque em Pix. Também aceita cartão e boleto.</span></div></div>
+    <a class="btn buy" id="comprar" href="https://pay.kiwify.com.br/OAFVTrY"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span></a>
+    <p class="safe">Pagamento seguro pela Kiwify</p>
+  </div>
+</section>
 
 <section class="abre">
   <div class="w">
@@ -163,27 +188,6 @@ fbq('track','PageView');
       <figure class="folha"><img src="img/folha-palavra.webp" width="1080" height="930" loading="lazy" alt="Palavra do Dia de 1º de janeiro: Lamentações 3:22 e 23, com a explicação logo abaixo."></figure>
       <div class="item"><img src="img/livro-curio.webp" loading="lazy" alt=""><div><span class="tag">Bônus 2</span><h3>40 Curiosidades da Bíblia</h3><p>Em PDF: fatos surpreendentes, cada um com a referência para conferir.</p></div></div>
     </div>
-  </div>
-</section>
-
-<section class="oferta">
-  <svg class="sol" viewBox="0 0 900 900" fill="currentColor" aria-hidden="true"><path d="M450 450L1090 450L1074 594z"/><path d="M450 450L1004 770L918 886z"/><path d="M450 450L770 1004L637 1062z"/><path d="M450 450L450 1090L306 1074z"/><path d="M450 450L130 1004L14 918z"/><path d="M450 450L-104 770L-162 637z"/><path d="M450 450L-190 450L-174 306z"/><path d="M450 450L-104 130L-18 14z"/><path d="M450 450L130 -104L263 -162z"/><path d="M450 450L450 -190L594 -174z"/><path d="M450 450L770 -104L886 -18z"/><path d="M450 450L1004 130L1062 263z"/></svg>
-  <div class="w">
-    <h2>Comece 2027 com a Palavra</h2>
-    <div class="stack" id="oferta">
-      <img class="livros" src="img/livros.webp" loading="lazy" alt="Os três livros do plano lado a lado">
-      <ul>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plano Bíblia em 1 Ano 2027</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: Palavra do Dia 2027</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bônus: 40 Curiosidades da Bíblia</span></li>
-        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#6f9a3b"/><path d="M7.5 13.500l3.800 3.800 7.400-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acesso na hora, para sempre</span></li>
-      </ul>
-      <div class="faixa"><span>Plano de 365 dias + 2 bônus</span><b>por apenas R$ 19,90</b></div>
-      <p class="fino">Pagamento único · PDF para imprimir · Garantia de 7 dias</p>
-    </div>
-    <div class="pix"><i aria-hidden="true">Pix</i><div><b>Pague com Pix</b><span>Na próxima tela, toque em Pix. Também aceita cartão e boleto.</span></div></div>
-    <a class="btn buy" id="comprar" href="https://pay.kiwify.com.br/OAFVTrY"><span data-depois="Quero começar hoje">Quero começar em 1º de janeiro</span></a>
-    <p class="safe">Pagamento seguro pela Kiwify</p>
   </div>
 </section>
 
@@ -243,6 +247,16 @@ fbq('track','PageView');
   </div>
 </section>
 
+<section class="fim">
+  <div class="w">
+    <img src="img/jesus.jpg" width="360" height="360" loading="lazy" alt="">
+    <h2>Imagine 31 de dezembro de 2027</h2>
+    <p>Você fecha a Bíblia depois de ler Apocalipse 22 e sabe que chegou até o fim. Deus falou com você em cada um desses dias. Esse caminho começa com 15 minutos, hoje.</p>
+    <a class="btn buy" id="comprarFim" href="https://pay.kiwify.com.br/OAFVTrY">Quero começar hoje</a>
+    <p class="safe">R$ 19,90, uma vez só · 7 dias de garantia</p>
+  </div>
+</section>
+
 <div class="bar" id="bar"><span id="barTxt">Plano 2027</span><a class="btn" id="barBtn" href="#oferta">Ver o plano</a></div>
 
 <script>
@@ -265,7 +279,7 @@ for (const a of document.querySelectorAll(".buy")) a.href = u.toString();
 const bar = $("bar"), vis = new Set();
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); bar.classList.toggle("on", vis.size === 0); });
-  [$("topo"), $("comprar")].forEach(el => io.observe(el));
+  [$("topo"), $("comprar"), $("comprarFim")].forEach(el => io.observe(el));
 } else bar.classList.add("on");
 
 // Botão da barra: leva à oferta até a faixa do preço aparecer na tela; depois disso mostra o preço e abre o checkout
@@ -292,7 +306,7 @@ if ("IntersectionObserver" in window) {
   const io4 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io4.disconnect(); fire("ViuOQueRecebe"); } }, {rootMargin:"0px 0px -350px 0px"});
   io4.observe($("recebe"));
 }
-document.querySelectorAll(".buy").forEach(a => a.addEventListener("click", () => fire("CliqueComprar", {botao: "oferta"})));
+document.querySelectorAll(".buy").forEach(a => a.addEventListener("click", () => fire("CliqueComprar", {botao: a.id === "comprarFim" ? "final" : "oferta"})));
 // Na barra: "CliqueVerPlano" quando só desce até a oferta, "CliqueComprar" com botao "barra" quando abre o checkout
 barBtn.addEventListener("click", () => { if (viuPreco) fire("CliqueComprar", {botao: "barra"}); else { fire("CliqueVerPlano", {botao: "barra-oferta"}); if (!("IntersectionObserver" in window)) setTimeout(mostraPreco, 0); } });
 $("topo").addEventListener("click", () => fire("CliqueTopo"));
